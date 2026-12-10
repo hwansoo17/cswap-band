@@ -1,0 +1,14 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "cswap-band",
+  "description": "Unofficial claude-swap band for Claude Code.",
+  "owner": { "name": "suhwan kim", "url": "https://github.com/hwansoo17" },
+  "plugins": [
+    {
+      "name": "cswap-band",
+      "description": "Per-account usage, cost, one-click switching and auto-switch for claude-swap, above the prompt.",
+      "source": "./",
+      "category": "productivity"
+    }
+  ]
+}

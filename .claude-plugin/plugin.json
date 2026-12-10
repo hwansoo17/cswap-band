@@ -1,0 +1,14 @@
+{
+  "name": "cswap-band",
+  "version": "0.1.0",
+  "description": "Unofficial claude-swap band for Claude Code: per-account usage, cost, one-click switching and auto-switch.",
+  "author": {
+    "name": "suhwan kim",
+    "url": "https://github.com/hwansoo17"
+  },
+  "license": "MIT",
+  "hooks": [
+    "./hooks/cswap-band.json"
+  ],
+  "types": "./hooks/band/types.d.ts"
+}
