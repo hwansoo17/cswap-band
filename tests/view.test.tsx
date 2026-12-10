@@ -94,6 +94,19 @@ describe('band view', () => {
     await ui.unmount()
   })
 
+  test('names and plans sit in columns of one width, so the bars line up', async ($, on) => {
+    mock.clock(on, { now: NOW })
+    draw(on, { ...STATE, expanded: true, cswap: ok([ACCOUNTS[0] as Account, { ...(ACCOUNTS[1] as Account), plan: undefined }]) })
+    const ui = await $.ui.mount({ plugin: 'cswap-band', surface: 'terminal', ...SURVEY })
+    const names = await Promise.all([1, 2].map(n => ui.find({ key: `name-${n}` })))
+    expect(names.map(n => n?.props?.width)).toEqual([5, 5])
+    expect(names.map(n => n?.text)).toEqual(['alice', 'work'])
+    const plans = await Promise.all([1, 2].map(n => ui.find({ key: `plan-${n}` })))
+    expect(plans.map(p => p?.props?.width)).toEqual([6, 6])
+    expect(plans[0]?.text).toBe('Max 5x')
+    await ui.unmount()
+  })
+
   test('one account: the list says how to add another', async ($, on) => {
     mock.clock(on, { now: NOW })
     draw(on, { ...STATE, expanded: true, cswap: ok(ACCOUNTS.slice(0, 1)) })

@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'claude-code/testing'
 
-import { countdown, freeAt, money, needsLogin, tone } from '../hooks/band/format'
+import { cellWidth, countdown, freeAt, money, needsLogin, tone } from '../hooks/band/format'
 
 const NOW = Date.UTC(2026, 11, 9, 9, 0)
 const iso = (ms: number) => new Date(NOW + ms).toISOString()
@@ -36,5 +36,14 @@ describe('format', () => {
   test('needsLogin is true only for a login that has to be renewed', () => {
     expect(['token_expired', 'relogin_required', 'no_credentials'].every(needsLogin)).toBe(true)
     expect(['ok', 'unavailable', 'api_key', 'keychain_unavailable', 'foreign_credential'].some(needsLogin)).toBe(false)
+  })
+})
+
+describe('cellWidth', () => {
+  test('a terminal cell per letter; Hangul and other wide letters take two', () => {
+    expect(cellWidth('alice')).toBe(5)
+    expect(cellWidth('팀계정')).toBe(6)
+    expect(cellWidth('a팀')).toBe(3)
+    expect(cellWidth('')).toBe(0)
   })
 })

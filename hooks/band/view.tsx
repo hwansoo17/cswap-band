@@ -1,6 +1,6 @@
 import type { EngineInterface } from 'claude-code'
 
-import { countdown, freeAt, money, needsLogin, tone } from './format'
+import { cellWidth, countdown, freeAt, money, needsLogin, tone } from './format'
 import { barSvg, dotSvg, DOT_SIZE, GAP_HEIGHT, GAP_SVG, RING_SIZE, ringSvg } from './svg'
 import type { Account, BandState, Tone, Win } from './types'
 
@@ -181,6 +181,10 @@ export function bandView(ui: Elements, s: BandState, a: Actions, surface: string
     </Box>
   )
 
+  // The name and plan columns are as wide as the widest, so every row's bar starts in the same place.
+  const nameWidth = Math.max(0, ...accounts.map(x => cellWidth(x.name)))
+  const planWidth = Math.max(0, ...accounts.map(x => cellWidth(x.plan ?? '')))
+
   const listRow = (x: Account) => {
     const out = limited(x) || x.disabled || needsLogin(x.status)
     const note = [
@@ -193,8 +197,14 @@ export function bandView(ui: Elements, s: BandState, a: Actions, surface: string
     return (
       <Box key={`line-${x.number}`} flexDirection="row" alignItems="center" gap={1}>
         <Text color={DOT[worst(x)]}>●</Text>
-        <Text dimColor={out}>{x.name}</Text>
-        {x.plan !== undefined && <Text dimColor>{x.plan}</Text>}
+        <Box key={`name-${x.number}`} width={nameWidth}>
+          <Text dimColor={out}>{x.name}</Text>
+        </Box>
+        {planWidth > 0 && (
+          <Box key={`plan-${x.number}`} width={planWidth}>
+            <Text dimColor>{x.plan ?? ''}</Text>
+          </Box>
+        )}
         {x.fiveHour !== undefined && <Text dimColor>5h</Text>}
         {x.fiveHour !== undefined && bar(x.fiveHour, Math.max(4, cells - 4), out)}
         {x.fiveHour !== undefined && (

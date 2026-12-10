@@ -51,3 +51,21 @@ export function freeAt(iso: string, now: number): string {
 
 const RELOGIN = new Set(['token_expired', 'relogin_required', 'no_credentials'])
 export const needsLogin = (status: string): boolean => RELOGIN.has(status)
+
+// How many terminal cells a name takes: Hangul, CJK and full-width forms take two, everything else one.
+export function cellWidth(s: string): number {
+  let w = 0
+  for (const ch of s) {
+    const c = ch.codePointAt(0) ?? 0
+    const wide =
+      (c >= 0x1100 && c <= 0x115f) ||
+      (c >= 0x2e80 && c <= 0xa4cf) ||
+      (c >= 0xac00 && c <= 0xd7a3) ||
+      (c >= 0xf900 && c <= 0xfaff) ||
+      (c >= 0xfe30 && c <= 0xfe4f) ||
+      (c >= 0xff00 && c <= 0xff60) ||
+      (c >= 0xffe0 && c <= 0xffe6)
+    w += wide ? 2 : 1
+  }
+  return w
+}
