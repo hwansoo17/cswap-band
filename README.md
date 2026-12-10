@@ -20,7 +20,7 @@ In VS Code: the account dropdown sits over the Auto button and its on/off dot, t
 - claude-swap 1.5 or later: `uv tool install claude-swap`
 - At least one account added with `cswap add` (the account you are signed in with) or `cswap login` (another one)
 
-Tested on macOS with Claude Code 2.1.340 (VS Code and the terminal) and claude-swap 1.5.0. Linux and Windows are untested.
+Tested on macOS with claude-swap 1.5.0, in Claude Code 2.1.340 (the VS Code extension) and 2.1.327 (the terminal). Linux and Windows are untested.
 
 ## Install
 

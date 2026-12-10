@@ -81,6 +81,19 @@ describe('band view', () => {
     await ui.unmount()
   })
 
+  test("each list row names its 5h figure and ends in one width, so the costs line up", async ($, on) => {
+    mock.clock(on, { now: NOW })
+    draw(on, { ...STATE, expanded: true })
+    const ui = await $.ui.mount({ plugin: 'cswap-band', surface: 'terminal', ...SURVEY })
+    // The line's own 5h, then one per row.
+    expect((await ui.findAll({ type: 'Text', text: /^5h$/ })).length).toBe(3)
+    const ends = await Promise.all([1, 2].map(n => ui.find({ key: `end-${n}` })))
+    expect(ends.map(e => e?.props?.width)).toEqual([8, 8])
+    expect(ends[0]?.text).toBe('✓ active')
+    expect(ends[1]?.text).toBe('Switch')
+    await ui.unmount()
+  })
+
   test('one account: the list says how to add another', async ($, on) => {
     mock.clock(on, { now: NOW })
     draw(on, { ...STATE, expanded: true, cswap: ok(ACCOUNTS.slice(0, 1)) })

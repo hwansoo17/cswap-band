@@ -195,6 +195,7 @@ export function bandView(ui: Elements, s: BandState, a: Actions, surface: string
         <Text color={DOT[worst(x)]}>●</Text>
         <Text dimColor={out}>{x.name}</Text>
         {x.plan !== undefined && <Text dimColor>{x.plan}</Text>}
+        {x.fiveHour !== undefined && <Text dimColor>5h</Text>}
         {x.fiveHour !== undefined && bar(x.fiveHour, Math.max(4, cells - 4), out)}
         {x.fiveHour !== undefined && (
           <Text dimColor={out} tabular>
@@ -207,11 +208,14 @@ export function bandView(ui: Elements, s: BandState, a: Actions, surface: string
         <Text dimColor tabular>
           {cost(x)} · {money(s.costs.week[x.email] ?? 0)} wk
         </Text>
-        {x.active ? (
-          <Text dimColor>✓ active</Text>
-        ) : (
-          <Button key={`row-${x.number}`} plain dimColor label="Switch" onPress={() => a.pick(x.number)} />
-        )}
+        {/* One width for "✓ active" and "Switch", so every row's costs end in the same column. */}
+        <Box key={`end-${x.number}`} width={8}>
+          {x.active ? (
+            <Text dimColor>✓ active</Text>
+          ) : (
+            <Button key={`row-${x.number}`} plain dimColor label="Switch" onPress={() => a.pick(x.number)} />
+          )}
+        </Box>
       </Box>
     )
   }
